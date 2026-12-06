@@ -6,6 +6,9 @@
 <title>Enrico Finazzi · Portfolio</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preload" as="image" href="assets/img/NAT-1.jpg" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="assets/font/instrument-serif-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/font/inter-tight-latin-300-normal.woff2" crossorigin>
 <link rel="canonical" href="https://notimenospaceart.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Enrico Finazzi · Portfolio">
@@ -18,16 +21,16 @@
 /* VOICE: asettica, da catalogo d'istituzione: molta aria, nessun ornamento.
    IDEA: il registro d'archivio di un museo: un indice di schede che si aprono una per una.
    PICTURE: un solo fotogramma grande (Nativity) e poi le opere, ciascuna con le sue immagini.
-   COLOUR and TYPE: bianco, nero, grigio voce; il verde fluo solo per la selezione. Inter Tight, Crimson Pro per titoli e testi, IBM Plex Mono per i dati.
+   COLOUR and TYPE: bianco, nero, grigio voce; il verde fluo solo per la selezione. Inter Tight, Instrument Serif per titoli e testi, IBM Plex Mono per i dati.
    LAYOUT: indice a colonne come un registro; scheda a tutto schermo con testo a sinistra e immagini a destra. */
 @font-face{font-family:G;src:url(assets/font/inter-tight-latin-300-normal.woff2) format('woff2');font-weight:300;font-style:normal;font-display:swap}
 @font-face{font-family:G;src:url(assets/font/inter-tight-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:G;src:url(assets/font/inter-tight-latin-600-normal.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:G;src:url(assets/font/inter-tight-latin-ext-600-normal.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
-@font-face{font-family:S;src:url(assets/font/crimson-pro-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:S;src:url(assets/font/crimson-pro-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:S;src:url(assets/font/crimson-pro-latin-ext-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
-@font-face{font-family:S;src:url(assets/font/crimson-pro-latin-ext-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:S;src:url(assets/font/instrument-serif-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:S;src:url(assets/font/instrument-serif-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:S;src:url(assets/font/instrument-serif-latin-ext-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:S;src:url(assets/font/instrument-serif-latin-ext-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
 @font-face{font-family:M;src:url(assets/font/ibm-plex-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:M;src:url(assets/font/ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
 
@@ -65,24 +68,30 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <style>
 .intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:end;padding-top:clamp(36px,7vw,96px);padding-bottom:clamp(28px,5vw,64px)}
-.intro h1{font-weight:300;font-size:clamp(44px,7vw,104px);line-height:.95;letter-spacing:-.035em;margin:0 0 18px}
-.intro .alias{font-size:clamp(17px,1.6vw,21px);color:var(--grey);margin:0 0 28px}
-.intro .what{font-size:15px;max-width:34ch;margin:0}
-.hero{margin:0}.hero img{display:block;width:100%;height:auto;background:var(--soft)}
+.intro h1{font-weight:300;font-size:clamp(30px,3.1vw,44px);line-height:1;letter-spacing:-.025em;margin:0 0 10px}
+.intro .alias{font-size:clamp(16px,1.4vw,19px);color:var(--grey);margin:0 0 28px}
+.intro .alias::before{content:"";display:inline-block;width:.45em;height:.45em;background:var(--fluo);margin-right:.55em;vertical-align:.08em}
+.intro .what{font:400 13px/1.6 M,"IBM Plex Mono",monospace;color:var(--ink);max-width:36ch;margin:0}
+.hero{margin:0}.gl{position:relative;overflow:hidden;background:var(--soft)}.gl img{display:block;width:100%;height:auto}
+.gl i{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;opacity:0;will-change:transform,opacity}
+.g1{background:linear-gradient(rgba(116,237,96,.32),rgba(116,237,96,.32)),url(assets/img/NAT-1.jpg) 0 0/100% 100% no-repeat;background-blend-mode:multiply;animation:gl1 8s steps(1,end) 2.2s infinite}
+.g2{bottom:auto;height:1px;background:var(--fluo);animation:gl2 8s steps(1,end) 2.2s infinite}
+@keyframes gl1{0%{opacity:0}92%{opacity:1;clip-path:inset(44% 0 52.5% 0);transform:translate3d(-6px,0,0)}92.9%{clip-path:inset(66% 0 31.8% 0);transform:translate3d(4px,0,0)}93.7%{clip-path:inset(23.5% 0 75% 0);transform:translate3d(-2px,0,0)}94.4%{opacity:0;transform:none}}
+@keyframes gl2{0%{opacity:0}92%{opacity:.85;top:47.5%}92.9%{top:68.2%}93.7%{top:25%}94.4%{opacity:0}}
 .hero figcaption{margin-top:10px}
 .stmt{border-top:1px solid var(--line);padding-block:clamp(32px,5vw,72px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px)}
 .stmt h2,.sec h2{font-weight:600;font-size:15px;margin:0}
-.stmt div p{font:400 clamp(19px,1.7vw,23px)/1.45 S,"Crimson Pro",Georgia,serif;margin:0 0 .9em;max-width:62ch;text-wrap:pretty}
+.stmt div p{font:400 clamp(23px,2.2vw,31px)/1.28 S,"Instrument Serif",Georgia,serif;letter-spacing:.003em;margin:0 0 .75em;max-width:30em;text-wrap:pretty}
 @media(max-width:820px){.intro,.stmt{grid-template-columns:1fr}.intro{align-items:start}}
 </style>
 <main id="top">
 <section class="w intro">
   <div>
-    <h1>Enrico<br>Finazzi</h1>
+    <h1>Enrico Finazzi</h1>
     <p class="alias">notimenospaceart</p>
     <p class="what" data-t="what">Installazione, fotografia, performance, film, ambienti digitali, suono e scrittura. Vive e lavora a Bergamo.</p>
   </div>
-  <figure class="hero" id="hero"></figure>
+  <figure class="hero" id="hero"><div class="gl"><img src="assets/img/NAT-1.jpg" width="1800" height="950" alt="Nativity, 2021" fetchpriority="high" decoding="async"><i class="g1"></i><i class="g2"></i></div><figcaption class="m g" id="herocap">Nativity, 2021. Short film, UHD, 40'13''. Fotogramma.</figcaption></figure>
 </section>
 <section class="w stmt" id="statement"><h2>Statement</h2><div id="stmt"></div></section>
 
@@ -99,7 +108,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .list{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:48px 112px minmax(0,1fr) minmax(0,.62fr) 56px;gap:16px;align-items:baseline;width:100%;text-align:left;padding:15px 0;border-bottom:1px solid var(--line)}
 .row:hover{background:var(--soft)}
-.row .t{font:400 22px/1.2 S,"Crimson Pro",Georgia,serif;font-style:italic}
+.row .t{font:400 25px/1.15 S,"Instrument Serif",Georgia,serif;font-style:italic}
 .row .t small{display:block;font:400 14px/1.4 G,sans-serif;font-style:normal;color:var(--grey);margin-top:3px}
 .row .md{font-size:14px;color:var(--grey)}
 .row .n{text-align:right}
@@ -112,8 +121,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .card .ph{aspect-ratio:4/3;background:var(--soft);overflow:hidden;display:grid;place-items:center}
 .card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .card:hover .ph img{transform:scale(1.025)}
-.card .ph span{font:italic 22px/1.2 S,serif;padding:18px;text-align:center;color:var(--grey)}
-.card p{margin:10px 0 0;font:italic 19px/1.25 S,"Crimson Pro",serif}.card p+p{margin-top:2px;font:400 13px/1.4 M,monospace;color:var(--grey)}
+.card .ph span{font:italic 25px/1.15 S,"Instrument Serif",serif;padding:18px;text-align:center;color:var(--grey)}
+.card p{margin:10px 0 0;font:italic 22px/1.2 S,"Instrument Serif",serif}.card p+p{margin-top:2px;font:400 13px/1.4 M,monospace;color:var(--grey)}
 .peek{position:fixed;z-index:30;width:300px;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 10px 40px rgba(0,0,0,.12)}
 .peek img{display:block;width:100%;height:auto}
 .peek.on{opacity:1}
@@ -133,7 +142,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <style>
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px)}
-.bio p{font:400 clamp(18px,1.5vw,21px)/1.5 S,"Crimson Pro",Georgia,serif;margin:0 0 .9em;max-width:62ch}
+.bio p{font:400 clamp(20px,1.75vw,24px)/1.38 S,"Instrument Serif",Georgia,serif;margin:0 0 .8em;max-width:34em}
 .cv h3{font-weight:600;font-size:15px;margin:0 0 10px}
 .cv h3:not(:first-child){margin-top:36px}
 .cv ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -157,15 +166,15 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
 .dbar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .dbar .w{display:flex;align-items:center;gap:8px;min-height:56px}
 .dbar .pos{margin-right:auto}
-.dbar button{min-width:44px;min-height:44px;font-size:20px;line-height:1}
+.dbar button{min-width:44px;min-height:44px;font-size:20px;line-height:1}.dbar button:focus-visible{outline-offset:-6px}
 .dbody{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);padding-top:clamp(24px,4vw,48px);padding-bottom:80px}
 .dtx{position:sticky;top:88px;align-self:start}
-.dtx h2{font:italic 400 clamp(32px,3.4vw,48px)/1.05 S,"Crimson Pro",Georgia,serif;margin:6px 0 8px;text-wrap:balance}
-.dtx .sub{font:italic 20px/1.3 S,serif;color:var(--grey);margin:0 0 22px}
+.dtx h2{font:italic 400 clamp(36px,3.9vw,56px)/1.02 S,"Instrument Serif",Georgia,serif;margin:6px 0 8px;text-wrap:balance}
+.dtx .sub{font:italic 23px/1.25 S,"Instrument Serif",serif;color:var(--grey);margin:0 0 22px}
 .dtx dl{margin:0 0 26px;border-top:1px solid var(--line)}
 .dtx dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .dtx dt{color:var(--grey)}.dtx dd{margin:0}
-.dtx .desc{font:400 19px/1.5 S,"Crimson Pro",Georgia,serif;margin:0;max-width:60ch}
+.dtx .desc{font:400 21px/1.4 S,"Instrument Serif",Georgia,serif;margin:0;max-width:32em}
 .dim figure{margin:0 0 40px}.dim img{display:block;width:100%;height:auto;background:var(--soft)}
 .dim figcaption{margin-top:8px}
 .dbody.solo{grid-template-columns:minmax(0,1fr)}.dbody.solo .dtx{position:static;max-width:760px}
@@ -218,7 +227,7 @@ function renderStatic() {
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === st.view));
   document.querySelectorAll('[data-ord]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ord === st.ord));
   const h = D.hero;
-  $('#hero').innerHTML = `<img src="assets/img/${esc(h.n)}.jpg" width="${h.w}" height="${h.h}" alt="${esc(h.cap[L()])}"><figcaption class="m g">${esc(h.cap[L()])}</figcaption>`;
+  $('#herocap').textContent = h.cap[L()]; $('#hero img').alt = h.cap[L()];
   $('#stmt').innerHTML = D.statement[L()].split('\n').map(p => `<p>${esc(p)}</p>`).join('');
   $('#bio').innerHTML = D.bio[L()].split('\n').map(p => `<p>${esc(p.trim())}</p>`).join('');
   $('#cvbox').innerHTML = D.cv.map(s => `<h3>${esc(s.h[L()])}</h3><ul>${s.rows.map(r => `<li><span class="m g">${esc(r[L()])}</span><span>${esc(r[2 + L()])}</span></li>`).join('')}</ul>`).join('');
