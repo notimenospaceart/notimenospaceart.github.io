@@ -149,8 +149,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .row .t{font:400 21px/1.2 G,"Inter Tight",system-ui,sans-serif;letter-spacing:-.01em}
 .row .t small{display:block;font:400 14px/1.4 G,"Inter Tight",system-ui,sans-serif;letter-spacing:0;color:var(--grey);margin-top:3px}
 .row .md{font-size:14px;color:var(--grey)}
-.yr{grid-column:1/-1;padding:28px 0 8px;font-size:13px;color:var(--grey);border-bottom:1px solid var(--line)}
+.yr{grid-column:1/-1;padding:28px 0 8px;font-size:13px;color:var(--ink);border-bottom:1px solid var(--line)}
 .row .t small.mob{display:none}
+.row .t small .yk,#count .yk{color:var(--ink);font-weight:inherit}
 @media(max-width:820px){.row .t{font-size:19px}.row{grid-template-columns:40px minmax(0,1fr);gap:10px}.row .yy,.row .md{display:none}.row .t small.mob{display:block}}
 .peek{position:fixed;z-index:30;width:300px;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 10px 40px rgba(0,0,0,.12);border-bottom:3px solid var(--fluo)}
 .peek img{display:block;width:100%;height:auto}
@@ -221,11 +222,11 @@ const D = JSON.parse(document.getElementById('data').textContent);
 const UI = {
   it:{nav_works:'Lavori',nav_bio:'Biografia',nav_contact:'Contatti',works:'Lavori',bio:'Biografia',contact:'Contatti',m_bio:'Bio',m_show:'Mostre',enter:'Entra nello spazio',
       what:'Installazioni - Ambienti - Scrittura - Suono',
-      foot:'Immagini: vedute, documentazione e fotogrammi delle opere.',all:'Tutti',n:(a,b)=>a===b?`${a} lavori, 2017 – 2026`:`${a} di ${b} lavori`,
+      foot:'Immagini: vedute, documentazione e fotogrammi delle opere.',all:'Tutti',n:(a,b)=>a===b?`${a} lavori, <span class="yk">2017 – 2026</span>`:`${a} di ${b} lavori`,
       med:'Tecnica',spec:'Dati',venue:'Luogo',cred:'Crediti',sig:'Firma',cat:'Ambito',close:'Chiudi',prev:'Precedente',next:'Successivo',textonly:'Testo',now:'Progetto in corso di presentazione',open:'Apri la scheda'},
   en:{nav_works:'Works',nav_bio:'Biography',nav_contact:'Contact',works:'Works',bio:'Biography',contact:'Contact',m_bio:'Bio',m_show:'Exhibitions',enter:'Enter the space',
       what:'Installations - Environments - Writing - Sound',
-      foot:'Images: installation views, documentation and film stills.',all:'All',n:(a,b)=>a===b?`${a} works, 2017 – 2026`:`${a} of ${b} works`,
+      foot:'Images: installation views, documentation and film stills.',all:'All',n:(a,b)=>a===b?`${a} works, <span class="yk">2017 – 2026</span>`:`${a} of ${b} works`,
       med:'Medium',spec:'Details',venue:'Venue',cred:'Credits',sig:'Signed as',cat:'Field',close:'Close',prev:'Previous',next:'Next',textonly:'Text',now:'Work currently being presented',open:'Open the entry'}
 };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -273,15 +274,15 @@ function renderStatic() {
 
 function renderWorks() {
   const a = shown();
-  $('#count').textContent = T('n')(a.length, D.works.length);
+  $('#count').innerHTML = T('n')(a.length, D.works.length);
   let last = null, out = '';
   a.forEach(w => {
     const yk = yearKey(w);
     if (yk !== last) { out += `<div class="yr m">${esc(yk)}</div>`; last = yk; }
     const sl = sigLine(w);
     out += `<button type="button" class="row" data-id="${w.id}"${w.img.length ? ` data-th="${esc(w.img[0].n)}"` : ''}>
-      <span class="m g">${NUM[w.id]}</span><span class="m g yy">${esc(w.year === 'in corso' && st.lang === 'en' ? 'in progress' : w.year)}</span>
-      <span class="t">${esc(w.t)}${w.sub ? ` <span class="g">· ${esc(w.sub)}</span>` : ''}${sl ? `<small>${esc(sl)}</small>` : ''}<small class="mob">${esc(w.med[L()])} · ${esc(w.year === 'in corso' && st.lang === 'en' ? 'in progress' : w.year)}</small></span>
+      <span class="m g">${NUM[w.id]}</span><span class="m yy">${esc(w.year === 'in corso' && st.lang === 'en' ? 'in progress' : w.year)}</span>
+      <span class="t">${esc(w.t)}${w.sub ? ` <span class="g">· ${esc(w.sub)}</span>` : ''}${sl ? `<small>${esc(sl)}</small>` : ''}<small class="mob">${esc(w.med[L()])} · <span class="yk">${esc(w.year === 'in corso' && st.lang === 'en' ? 'in progress' : w.year)}</span></small></span>
       <span class="md">${esc(w.med[L()])}</span></button>`;
   });
   $('#works').innerHTML = `<div class="list">${out}</div>`;
@@ -295,7 +296,7 @@ function openWork(id, how) {
   const l = L(), yr = w.year === 'in corso' && st.lang === 'en' ? 'in progress' : w.year;
   const rows = [[T('med'), w.med[l]], [T('spec'), w.spec[l]], [T('venue'), w.venue[l]], [T('cred'), w.cred[l]], [T('sig'), w.sig], [T('cat'), w.cats.map(catName).join(', ')]].filter(r => r[1]);
   $('#dbody').className = 'w dbody' + (w.img.length ? '' : ' solo');
-  $('#dbody').innerHTML = `<div class="dtx"><span class="m g sq">${esc(yr)}</span><h2 id="dtitle">${esc(w.t)}</h2>${w.sub ? `<p class="sub">${esc(w.sub)}</p>` : '<div style="height:16px"></div>'}
+  $('#dbody').innerHTML = `<div class="dtx"><span class="m sq">${esc(yr)}</span><h2 id="dtitle">${esc(w.t)}</h2>${w.sub ? `<p class="sub">${esc(w.sub)}</p>` : '<div style="height:16px"></div>'}
     <dl>${rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>${w.link ? `<a class="enter" href="${esc(w.link)}" target="_blank" rel="noopener">${esc((w.lk && w.lk[l]) || T('enter'))} ↗</a>${w.ln && w.ln[l] ? `<p class="m g lknote">${esc(w.ln[l])}</p>` : ''}` : ''}<p class="desc">${esc(w.d[l])}</p></div>
     ${w.img.length ? `<div class="dim">${w.img.map((im, k) => `<figure><img src="assets/img/${esc(im.n)}.jpg" width="${im.w}" height="${im.h}" alt="${esc(w.t + ', ' + im.cap[l])}" ${k ? 'loading="lazy"' : ''}><figcaption class="m g">${esc(w.t)}, ${esc(yr)}. ${esc(im.cap[l])}.</figcaption></figure>`).join('')}</div>` : ''}`;
   const list = shown(); const k = list.findIndex(x => x.id === id);
