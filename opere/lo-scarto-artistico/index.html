@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8f6">
+<script>{let t='chiaro';try{if((JSON.parse(localStorage.getItem('ef_portfolio')||'null')||{}).tema==='scuro')t='scuro'}catch(e){}document.documentElement.dataset.tema=t;if(t==='scuro')document.querySelector('meta[name=theme-color]').content='#0f0f0f'}</script>
 <title>Lo scarto artistico, 2022 · Enrico Finazzi</title>
 <meta name="description" content="Saggio. Lo scarto come spazio invisibile tra ciò che media e ciò che è mediato: il pertugio infrasottile che si apre nell&#x27;accumulo digitale, con un…">
 <link rel="canonical" href="https://notimenospaceart.github.io/opere/lo-scarto-artistico/">
@@ -28,8 +30,8 @@
 @font-face{font-family:M;src:url(../../assets/font/ibm-plex-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:M;src:url(../../assets/font/ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
 
-:root{color-scheme:light;--bg:light-dark(#f7f8f6,#0f0f0f);--ink:light-dark(#000000,#ecece8);--grey:light-dark(#6b6b6b,#9a9a96);--line:light-dark(#dfe2dd,#2a2a28);--soft:light-dark(#edefeb,#181817);--fluo:#00FF00}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f7f8f6;--ink:#000000;--grey:#6b6b6b;--line:#dfe2dd;--soft:#edefeb;--fluo:#00FF00}
+:root[data-tema=scuro]{color-scheme:dark;--bg:#0f0f0f;--ink:#ecece8;--grey:#9a9a96;--line:#2a2a28;--soft:#181817}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 G,"Inter Tight",system-ui,sans-serif;overflow-x:clip}
@@ -53,6 +55,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nav a{text-decoration:none;white-space:nowrap;color:var(--grey)}.nav a:hover{color:var(--ink)}
 .lang{display:flex;gap:2px;font-size:13px}.lang button{padding:8px 6px;color:var(--grey);min-height:40px}.lang button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .top .mnav{display:none}
+.tema{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 -13px 0 -14px;color:var(--grey);flex:none}.tema:hover{color:var(--ink)}
+.tema svg{display:block;width:16px;height:16px;transition:transform .35s}:root[data-tema=scuro] .tema svg{transform:rotate(180deg)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
 @media(max-width:760px){.nav{display:none}.top .mnav{display:flex;min-height:0;gap:6px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}.mnav a{flex:none;font-size:13px;line-height:1;padding:8px 11px;border:1px solid var(--line);border-radius:2px;text-decoration:none;color:var(--ink);background:var(--bg)}.mnav a:active{background:var(--soft)}html{scroll-padding-top:104px}}
 
 .now{border-top:1px solid var(--line);padding-block:clamp(32px,5vw,72px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"h img" "t img";grid-template-rows:auto 1fr;gap:0 clamp(24px,4vw,64px)}
@@ -71,7 +76,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nowa{font-size:14px;min-height:40px;padding:8px 0 4px;border-bottom:2px solid var(--fluo)}
 .nowl{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
 .enter{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;text-decoration:none;color:#000000;background:var(--fluo);padding:10px 15px;min-height:40px;border-radius:2px}
-.enter:hover{background:#000000;color:var(--fluo)}
+.enter:hover{background:#000000;color:var(--fluo)}:root[data-tema=scuro] .enter:hover{background:var(--ink);color:#000000}
 .dtx .enter{margin:0 0 26px}
 .dtx .lknote{margin:-16px 0 26px;max-width:36em;line-height:1.5}
 .dtx .acc{margin:-8px 0 28px;font-size:14px}.dtx .acc a{display:inline-block;padding:6px 0;text-decoration-color:var(--fluo);text-decoration-thickness:2px}
@@ -107,7 +112,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .obar .brand{margin:0 14px 0 0}.obar .pos{margin-right:auto}
 .obar a.b{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-size:20px;line-height:1;text-decoration:none}.obar a.b:focus-visible{outline-offset:-6px}
-.obar .lang button{min-width:0;min-height:44px;font-size:13px}
+.obar .tema{margin:0 -4px 0 -6px}.obar .lang button{min-width:0;min-height:44px;font-size:13px}
 body::after{content:"";position:fixed;left:0;top:0;bottom:0;width:3px;background:var(--fluo);pointer-events:none;z-index:3}
 [data-l][hidden]{display:none!important}
 .dtx .tt{font:300 clamp(32px,3.4vw,50px)/1.05 G,"Inter Tight",system-ui,sans-serif;letter-spacing:-.025em;margin:8px 0 10px;text-wrap:balance}
@@ -117,6 +122,7 @@ body::after{content:"";position:fixed;left:0;top:0;bottom:0;width:3px;background
 <body>
 <header class="dbar obar"><div class="w"><a class="brand" href="../../">Enrico Finazzi</a><span class="m g pos">16 / 42</span>
 <div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-lang="it" aria-pressed="true">IT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+<button type="button" class="tema" data-tema-btn aria-label="Modalità scura"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.9" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.1a6.9 6.9 0 0 1 0 13.8z" fill="currentColor"/></svg></button>
 <a class="b" id="prev" href="../che-cosa-accettiamo-di-guardare-oggi/" data-a-it="Precedente" data-a-en="Previous" aria-label="Precedente">←</a><a class="b" id="next" href="../sine-acies-recta-vorago/" data-a-it="Successivo" data-a-en="Next" aria-label="Successivo">→</a><a class="b" id="tutti" href="../../#lavori" data-a-it="Tutti i lavori" data-a-en="All works" aria-label="Tutti i lavori">×</a></div></header>
 <main class="w dbody"><div class="dtx"><div data-l="it" lang="it"><span class="m sq">2022</span><h1 class="tt">Lo scarto artistico</h1><p class="sub">Spazio invisibile tra mediato e mediante</p><dl><div><dt>Tecnica</dt><dd>Saggio</dd></div><div><dt>Luogo</dt><dd>Accademia di Belle Arti di Roma · Storia e teoria dei nuovi media, a.a. 2021/2022</dd></div><div><dt>Crediti</dt><dd>Prof. Raffaele Gavarro</dd></div><div><dt>Ambito</dt><dd>Scrittura ed editoria</dd></div></dl><figure class="dfirst"><img src="../../assets/img/SCA-1.jpg" width="910" height="1287" alt="" loading="lazy"><figcaption class="m g">Lo scarto artistico, 2022. Frontespizio.</figcaption></figure><p class="desc">Lo scarto come spazio invisibile tra ciò che media e ciò che è mediato: il pertugio infrasottile che si apre nell&#x27;accumulo digitale, con un capitolo dedicato a Contrast Marker Liquid. Lo scarto diventa la parola che tiene insieme il lavoro successivo, fino a Dioramare.</p></div><div data-l="en" lang="en" hidden><span class="m sq">2022</span><h2 class="tt">Lo scarto artistico</h2><p class="sub">Spazio invisibile tra mediato e mediante</p><dl><div><dt>Medium</dt><dd>Essay</dd></div><div><dt>Venue</dt><dd>Accademia di Belle Arti di Roma · History and Theory of New Media, 2021/2022</dd></div><div><dt>Credits</dt><dd>Prof. Raffaele Gavarro</dd></div><div><dt>Field</dt><dd>Writing &amp; publishing</dd></div></dl><figure class="dfirst"><img src="../../assets/img/SCA-1.jpg" width="910" height="1287" alt="" loading="lazy"><figcaption class="m g">Lo scarto artistico, 2022. Title page.</figcaption></figure><p class="desc">Scarto — discard, gap, deviation — as an invisible space between what mediates and what is mediated: the infrathin opening within digital accumulation, with a chapter on Contrast Marker Liquid. The word becomes what holds the later work together, up to Dioramare.</p></div></div>
 <div class="dim"><figure><img src="../../assets/img/SCA-1.jpg" width="910" height="1287" alt="Lo scarto artistico, Frontespizio"><figcaption class="m g">Lo scarto artistico, 2022. <span data-l="it">Frontespizio</span><span data-l="en" lang="en" hidden>Title page</span>.</figcaption></figure></div></main>
@@ -132,8 +138,12 @@ body::after{content:"";position:fixed;left:0;top:0;bottom:0;width:3px;background
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === x));
     document.querySelectorAll('[data-a-it]').forEach(n => n.setAttribute('aria-label', n.getAttribute('data-a-' + x)));
   };
-  set(l);
-  document.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (!b) return; set(b.dataset.lang); try { localStorage.setItem(K, JSON.stringify({lang: b.dataset.lang})); } catch (x) {} });
+  const R = document.documentElement, B = document.querySelector('[data-tema-btn]'), mem = () => { try { return JSON.parse(localStorage.getItem(K) || 'null') || {}; } catch (e) { return {}; } }, tieni = o => { try { localStorage.setItem(K, JSON.stringify({...mem(), ...o})); } catch (e) {} };
+  const tema = t => { if (t) R.dataset.tema = t; const s = R.dataset.tema === 'scuro', en = R.lang === 'en'; document.querySelector('meta[name=theme-color]').content = s ? '#0f0f0f' : '#f7f8f6'; const v = s ? (en ? 'Light mode' : 'Modalità chiara') : (en ? 'Dark mode' : 'Modalità scura'); B.setAttribute('aria-label', v); B.title = v; };
+  set(l); tema();
+  B.addEventListener('click', () => { const t = R.dataset.tema === 'scuro' ? 'chiaro' : 'scuro'; tieni({tema: t}); if (document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches) document.startViewTransition(() => tema(t)); else tema(t); });
+  const riprendi = () => { const t = mem().tema; if (t && t !== R.dataset.tema) tema(t); }; addEventListener('storage', riprendi); addEventListener('pageshow', e => { if (e.persisted) riprendi(); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (!b) return; set(b.dataset.lang); tema(); tieni({lang: b.dataset.lang}); });
   document.addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; const n = {ArrowLeft: 'prev', ArrowRight: 'next', Escape: 'tutti'}[e.key]; if (n) document.getElementById(n).click(); });
   // se si torna indietro dopo aver ricaricato una scheda aperta dal portfolio
   addEventListener('popstate', () => { if (location.pathname !== P) location.reload(); });
