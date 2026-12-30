@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f7f8f6">
 <script>{let t='chiaro';try{if((JSON.parse(localStorage.getItem('ef_portfolio')||'null')||{}).tema==='scuro')t='scuro'}catch(e){}
 document.documentElement.dataset.tema=t;const n=t==='scuro'?'acqua':'museo';if(t==='scuro')document.querySelector('meta[name=theme-color]').content='#0f0f0f';
-const p=document.createElement('link');p.rel='preload';p.as='image';p.type='image/webp';p.fetchPriority='high';p.setAttribute('imagesizes',`(max-width:560px) ${t==='scuro'?143:112}vw, (max-width:820px) 100vw, 1208px`);p.setAttribute('imagesrcset',`assets/img/${n}-m.webp 1500w, assets/img/${n}.webp 2400w`);document.head.append(p)}</script>
+const p=document.createElement('link');p.rel='preload';p.as='image';p.type='image/webp';p.fetchPriority='high';p.setAttribute('imagesizes',`(max-width:560px) 112vw, (max-width:820px) 100vw, 1208px`);p.setAttribute('imagesrcset',`assets/img/${n}-m.webp 1500w, assets/img/${n}.webp 2400w`);document.head.append(p)}</script>
 <link rel="preload" as="font" type="font/woff2" href="assets/font/courier-prime-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/font/inter-tight-latin-300-normal.woff2" crossorigin>
 <link rel="canonical" href="https://notimenospaceart.github.io/">
@@ -140,7 +140,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .stmt div p{font:400 clamp(15px,1.2vw,17px)/1.65 C,"Courier Prime","Courier New",Courier,monospace;margin:0 0 1em;max-width:42em}
 @media(max-width:820px){.intro,.stmt{grid-template-columns:1fr}.intro{align-items:start;padding-top:28px;row-gap:16px}.intro .dio{order:0;height:auto;width:auto;aspect-ratio:16/9;margin-inline:calc(-1*clamp(18px,4vw,56px));margin-top:8px}.dio .q,.dio .q.acqua{top:0;height:100%;width:100%}}
 @media(min-width:821px) and (max-height:830px){.intro{padding-top:12px;row-gap:14px}.intro .alias{margin-bottom:10px}}
-@media(max-width:560px){.intro .dio{aspect-ratio:16/10}.dio .q.museo{left:-9.4%;width:111.12%}:root[data-tema=scuro] .intro .dio{aspect-ratio:5/4}.dio .q.acqua{left:-23.2%;width:142.23%}}
+@media(max-width:560px){.intro .dio{aspect-ratio:16/10}.dio .q.museo{left:-9.4%;width:111.12%}.dio .q.acqua{left:-5%;width:111.12%}}
 </style>
 <main id="top">
 <section class="w intro">
@@ -151,7 +151,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
   <figure class="hero" id="hero"><div class="dio">
 <div class="q museo"><img alt="" data-srcset="assets/img/museo-m.webp 1500w, assets/img/museo.webp 2400w" sizes="(max-width:560px) 112vw, (max-width:820px) 100vw, 1208px" width="2400" height="1350" fetchpriority="high" decoding="async"><i class="alt" aria-hidden="true"></i><div class="scr sb" aria-hidden="true"><i class="x"></i><i class="z"></i><i class="x2"></i><i class="z2"></i><i class="f"></i><i class="l"></i></div><div class="scr sa" aria-hidden="true"><i class="x"></i><i class="z"></i><i class="x2"></i><i class="z2"></i><i class="f"></i><i class="l"></i></div><div class="scr sl" aria-hidden="true"><i class="f"></i><i class="l"></i></div></div>
-<div class="q acqua"><img alt="" data-srcset="assets/img/acqua-m.webp 1500w, assets/img/acqua.webp 2400w" sizes="(max-width:560px) 143vw, (max-width:820px) 100vw, 1208px" width="2400" height="1350" fetchpriority="high" decoding="async"><i class="alt" aria-hidden="true"></i><div class="scr sb" aria-hidden="true"><i class="x"></i><i class="z"></i><i class="x2"></i><i class="z2"></i><i class="f"></i><i class="l"></i></div><div class="scr sa" aria-hidden="true"><i class="x"></i><i class="z"></i><i class="x2"></i><i class="z2"></i><i class="f"></i><i class="l"></i></div><div class="scr sl" aria-hidden="true"><i class="f"></i><i class="l"></i></div></div>
+<div class="q acqua"><img alt="" data-srcset="assets/img/acqua-m.webp 1500w, assets/img/acqua.webp 2400w" sizes="(max-width:560px) 112vw, (max-width:820px) 100vw, 1208px" width="2400" height="1350" fetchpriority="high" decoding="async"><i class="alt" aria-hidden="true"></i><div class="scr sb" aria-hidden="true"><i class="x"></i><i class="z"></i><i class="x2"></i><i class="z2"></i><i class="f"></i><i class="l"></i></div><div class="scr sa" aria-hidden="true"><i class="x"></i><i class="z"></i><i class="x2"></i><i class="z2"></i><i class="f"></i><i class="l"></i></div><div class="scr sl" aria-hidden="true"><i class="f"></i><i class="l"></i></div></div>
 <noscript><style>.dio .q{display:none!important}</style><img src="assets/img/museo-m.webp" alt=""></noscript></div><figcaption class="m g" id="herocap"></figcaption></figure>
   <script>function apri(t){const i=document.querySelector('#hero .'+(t==='scuro'?'acqua':'museo')+' img');if(i.dataset.srcset){i.srcset=i.dataset.srcset;i.src=i.dataset.srcset.split(' ')[0];delete i.dataset.srcset}return i}apri(document.documentElement.dataset.tema)</script>
 </section>
